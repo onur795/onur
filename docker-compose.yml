@@ -1,0 +1,22 @@
+services:
+  owrx:
+    image: 'slechev/openwebrxplus-softmbe:latest'
+    container_name: owrx-plus
+    restart: unless-stopped
+    ports:
+      - '8073:8073'
+    environment:
+      TZ: Europe/Istanbul
+      OPENWEBRX_ADMIN_USER: admin
+      OPENWEBRX_ADMIN_PASSWORD: password
+    # USB cihazlarına erişim için gereklidir (RTL-SDR vb.)
+    # Eğer cihazınız yoksa ve test ediyorsanız bu satır hata verebilir,
+    # donanım takılı değilse yorum satırı yapın.
+    devices:
+      - /dev/bus/usb:/dev/bus/usb
+    volumes:
+      - ./etc:/etc/openwebrx
+      - ./var:/var/lib/openwebrx
+      - ./plugins:/usr/lib/python3/dist-packages/htdocs/plugins
+    tmpfs:
+      - /tmp:mode=1777
